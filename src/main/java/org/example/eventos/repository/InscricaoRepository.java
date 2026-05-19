@@ -1,6 +1,11 @@
 package org.example.eventos.repository;
 
-public interface InscricaoRepository {
+import org.example.eventos.model.Inscricao;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
+public interface InscricaoRepository extends JpaRepository <Inscricao, Long> {
+    List<Inscricao> findByIdEvento(Long id);
     //TODO: criar método para listar inscrições de um determinado evento.
 }

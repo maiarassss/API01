@@ -1,9 +1,16 @@
 package org.example.eventos.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDate;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Evento {
 
     @Id
@@ -20,7 +27,9 @@ public class Evento {
     private Double valorIngresso;
 
     //TO DO: corrigir o relacionamento entre Evento e LocalEvento
-    private Long localId;
+    @ManyToOne
+    @JoinColumn(name = "localId")
+    private LocalEvento localEvento;
 
 }
 

@@ -1,8 +1,14 @@
 package org.example.eventos.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class LocalEvento {
 
     @Id
@@ -15,37 +21,7 @@ public class LocalEvento {
 
     private Integer capacidade;
 
-    public LocalEvento(){}
+    @OneToMany(mappedBy = "idEvento")
+    private Integer idEvento;
 
-    public Long getIdLocal() {
-        return idLocal;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getEndereco() {
-        return endereco;
-    }
-
-    public Integer getCapacidade() {
-        return capacidade;
-    }
-
-    public void setIdLocal(Long idLocal) {
-        this.idLocal = idLocal;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setEndereco(String endereco) {
-        this.endereco = endereco;
-    }
-
-    public void setCapacidade(Integer capacidade) {
-        this.capacidade = capacidade;
-    }
 }

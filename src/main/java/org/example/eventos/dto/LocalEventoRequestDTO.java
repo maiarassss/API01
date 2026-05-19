@@ -13,7 +13,7 @@ public record LocalEventoRequestDTO(
         String endereco,
 
         @NotNull(message = "A capacidade é obrigatória")
-        @Positive(message = "A capacidade deve ser maior que zero")
+        @Positive(message = "A capacidade deve ser maior que 10")
         Integer capacidade
 ) {
 }
