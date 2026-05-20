@@ -14,6 +14,8 @@ public record LocalEventoRequestDTO(
 
         @NotNull(message = "A capacidade é obrigatória")
         @Positive(message = "A capacidade deve ser maior que 10")
-        Integer capacidade
+        Integer capacidade,
+
+        Long idEvento
 ) {
 }

@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface EventoRepository extends JpaRepository <Evento, Long> {
 
-    List<Evento> findByNameContainingIgnoreCase(String nome);
-    List<Evento> findByIdLocal(Long id);
+    List<Evento> findByNomeContainingIgnoreCase(String nome);
+    List<Evento> findByLocalEventoIdLocal(Long idLocal);
 
     // TODO: criar método para filtrar eventos pelo nome.
 

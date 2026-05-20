@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface InscricaoRepository extends JpaRepository <Inscricao, Long> {
-    List<Inscricao> findByIdEvento(Long id);
+    List<Inscricao> findByEventoIdEvento(Long idEvento);
     //TODO: criar método para listar inscrições de um determinado evento.
 }

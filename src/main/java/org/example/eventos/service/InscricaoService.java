@@ -8,9 +8,12 @@ import org.example.eventos.model.Inscricao;
 import org.example.eventos.repository.EventoRepository;
 import org.example.eventos.repository.InscricaoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 @Service
 public class InscricaoService {
@@ -36,8 +39,8 @@ public class InscricaoService {
     }
 
     public InscricaoResponseDTO cadastrar(InscricaoRequestDTO dto) {
-        Evento evento = eventoRepository.findById(dto.eventoId())
-                //TODO: adicionar a exception
+        Evento evento = eventoRepository.findById(dto.idEvento())
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Evento não encontrado."));
 
         Inscricao inscricao = new Inscricao();
 
@@ -53,10 +56,10 @@ public class InscricaoService {
 
     public InscricaoResponseDTO atualizar(Long id, InscricaoRequestDTO dto) {
         Inscricao inscricao = inscricaoRepository.findById(id)
-                //TODO: adicionar a exception
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Erro ao atualizar."));
 
-        Evento evento = eventoRepository.findById(dto.eventoId())
-                //TODO: adicionar a exception
+        Evento evento = eventoRepository.findById(dto.idEvento())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Id não encontrado."));
 
         inscricao.setNomeParticipante(dto.nomeParticipante());
         inscricao.setEmailParticipante(dto.emailParticipante());
@@ -70,22 +73,29 @@ public class InscricaoService {
 
     public void deletar(Long id) {
         Inscricao inscricao = inscricaoRepository.findById(id)
-                    //TODO: adicionar a exception
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Id não encontrado."));
 
-        //TODO: chamar método de deletar do repository
+        inscricaoRepository.deleteById(id);
+
     }
 
     public List<InscricaoResponseDTO> listarPorEvento(Long idEvento) {
-        return inscricaoRepository.findByEventoId(idEvento)
+        return inscricaoRepository.findByEventoIdEvento(idEvento)
                 .stream()
                 .map(this::converterParaResponse)
                 .toList();
     }
 
     private InscricaoResponseDTO converterParaResponse(Inscricao inscricao) {
-        return new InscricaoResponseDTO(
-                //TODO: fazer os gets de "inscricao" conforme o que deve aparecer no response
 
+        return new InscricaoResponseDTO(
+                inscricao.getIdInscricao(),
+                inscricao.getNomeParticipante(),
+                inscricao.getEmailParticipante(),
+                inscricao.getStatus(),
+                inscricao.getEvento().getIdEvento(
+
+                )
         );
     }
 }

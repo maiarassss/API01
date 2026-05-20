@@ -1,9 +1,13 @@
 package org.example.eventos.model;
 
 import jakarta.persistence.*;
+import jakarta.persistence.metamodel.SingularAttribute;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.jpa.domain.AbstractPersistable;
+
+import java.io.Serializable;
 
 @Entity
 @Getter
@@ -23,9 +27,9 @@ public class Inscricao {
     private String status;
 
     @ManyToOne
-    @JoinColumn(name = "idEvento")
+    @JoinColumn(name = "evento")
     private Evento evento;
 
-    //TODO: transformar em entidade e colocar relacionamento
+
 
 }

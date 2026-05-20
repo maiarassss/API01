@@ -1,7 +1,14 @@
 package org.example.eventos.dto;
 
-public class LocalEventoResponseDTO (
+import org.example.eventos.model.Evento;
 
-        //TODO: colocar dados trazidos no response
+import java.util.List;
+
+public record LocalEventoResponseDTO (
+        Long idLocal,
+        String nome,
+        String endereco,
+        Integer capacidade,
+        List<Evento> eventos
 ){
 }

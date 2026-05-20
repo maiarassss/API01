@@ -21,12 +21,10 @@ public class Evento {
 
     private String descricao;
 
-    //exemplo = "2026-05-19"
     private LocalDate dataEvento;
 
     private Double valorIngresso;
 
-    //TO DO: corrigir o relacionamento entre Evento e LocalEvento
     @ManyToOne
     @JoinColumn(name = "localId")
     private LocalEvento localEvento;

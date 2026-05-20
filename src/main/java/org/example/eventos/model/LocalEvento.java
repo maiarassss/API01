@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -22,6 +24,6 @@ public class LocalEvento {
     private Integer capacidade;
 
     @OneToMany(mappedBy = "idEvento")
-    private Integer idEvento;
+    private List<Evento> eventos;
 
 }
